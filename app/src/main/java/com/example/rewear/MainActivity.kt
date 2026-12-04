@@ -16,6 +16,11 @@ import com.example.rewear.ui.screens.ProfileScreen
 import com.example.rewear.ui.screens.WardrobeScreen
 import com.example.rewear.ui.screens.EditClothingScreen
 import com.example.rewear.ui.screens.OutfitCreatorScreen
+import com.example.rewear.ui.screens.AssistantScreen
+import com.example.rewear.ui.screens.LocationDetailsScreen
+import com.example.rewear.ui.screens.MapScreen
+import com.example.rewear.ui.screens.LocationDetailsScreen
+import com.example.rewear.ui.screens.LocationCreatorScreen
 
 class MainActivity : ComponentActivity() {
 
@@ -33,7 +38,11 @@ class MainActivity : ComponentActivity() {
                     //WardrobeScreen()
                     //ClothingDetailsScreen()
                     //EditClothingScreen()
-                    OutfitCreatorScreen()
+                    //OutfitCreatorScreen()
+                    //AssistantScreen()
+                    //MapScreen()
+                    //LocationDetailsScreen()
+                    LocationCreatorScreen()
                 }
             }
         }
