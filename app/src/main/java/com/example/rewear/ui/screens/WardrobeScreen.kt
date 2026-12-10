@@ -27,6 +27,11 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.style.TextOverflow
 import coil.compose.AsyncImage
+import com.example.rewear.ui.components.*
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 
 // Kolory aplikacji REWEAR
 private val Background = Color(0xFF242330)
@@ -38,13 +43,28 @@ private val TextGrey = Color(0xFFB5B0C5)
 
 @Composable
 fun WardrobeScreen() {
+    var showDetails by remember { mutableStateOf(false) }
+    if (showDetails) {
+        var goToEdit by remember { mutableStateOf(false) }
+        if (goToEdit) {
+            EditClothingScreen(
+                onSaveClick = { goToEdit = false }
+            )
+            return
+        }
+        ClothingDetailsScreen(
+            onBackClick = { showDetails = false },
+            onEditClick = {goToEdit = true}
+        )
+        return
+    }
 
     Column(
         modifier = Modifier
             .fillMaxSize()
             .background(Background)
-            .statusBarsPadding()
-            .navigationBarsPadding()
+            //.statusBarsPadding()
+            //.navigationBarsPadding()
     ) {
 
         Column(
@@ -76,14 +96,17 @@ fun WardrobeScreen() {
                 ClothingItem(null,name = "Sukienka oliwkowa", status = ClothingStatus.INACTIVE)
             )
 
-            WardrobeGrid(items = sampleClothes)
+            WardrobeGrid(items = sampleClothes, onItemClick = { showDetails = true })
 
             Spacer(modifier = Modifier.height(16.dp))
 
             AddClothingButton(onClick = { /* akcja dodawania */ })
         }
 
-        BottomNavigation()
+//        BottomNavigation(
+//            currentTab = BottomTab.WARDROBE,
+//            onTabSelected = onTabSelected
+//        )
     }
 }
 
@@ -265,7 +288,8 @@ class ClothingItem(
 
 @Composable
 private fun WardrobeGrid(
-    items: List<ClothingItem>
+    items: List<ClothingItem>,
+    onItemClick: (ClothingItem) -> Unit = {}
 ){
     Column(
         verticalArrangement = Arrangement.spacedBy(12.dp)
@@ -278,7 +302,8 @@ private fun WardrobeGrid(
                 rowItems.forEach { item ->
                     ClothingCard(
                         item = item,
-                        modifier = Modifier.weight(1f)
+                        modifier = Modifier.weight(1f),
+                        onClick = { onItemClick(item) }
                     )
                 }
 
@@ -294,13 +319,15 @@ private fun WardrobeGrid(
 @Composable
 private fun ClothingCard(
     item: ClothingItem,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    onClick: () -> Unit = {}//////
 ) {
     Column(
         modifier = modifier
             .clip(RoundedCornerShape(16.dp))
             .background(CardColor)
             .padding(10.dp)
+            .clickable { onClick() }
     ) {
         AsyncImage(
             model = item.image, // może być Stringiem albo nullem
@@ -388,50 +415,50 @@ private fun AddClothingButton(
     }
 }
 
-@Composable
-private fun BottomNavigation() {
-
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .height(70.dp)
-            .background(CardColor)
-            .padding(horizontal = 6.dp),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.SpaceAround
-    ) {
-
-        NavigationItem(
-            icon = R.drawable.garderoba,
-            label = "Garderoba",
-            selected = true
-        )
-
-        NavigationItem(
-            icon = R.drawable.kreator,
-            label = "Kreator",
-            selected = false
-        )
-
-        NavigationItem(
-            icon = R.drawable.asystant,
-            label = "Asystent",
-            selected = false
-        )
-
-        NavigationItem(
-            icon = R.drawable.map,
-            label = "Mapa",
-            selected = false
-        )
-
-        NavigationItem(
-            icon = R.drawable.konto,
-            label = "Konto",
-            selected = false
-        )
-    }
-}
+//@Composable
+//private fun BottomNavigation() {
+//
+//    Row(
+//        modifier = Modifier
+//            .fillMaxWidth()
+//            .height(70.dp)
+//            .background(CardColor)
+//            .padding(horizontal = 6.dp),
+//        verticalAlignment = Alignment.CenterVertically,
+//        horizontalArrangement = Arrangement.SpaceAround
+//    ) {
+//
+//        NavigationItem(
+//            icon = R.drawable.garderoba,
+//            label = "Garderoba",
+//            selected = true
+//        )
+//
+//        NavigationItem(
+//            icon = R.drawable.kreator,
+//            label = "Kreator",
+//            selected = false
+//        )
+//
+//        NavigationItem(
+//            icon = R.drawable.asystant,
+//            label = "Asystent",
+//            selected = false
+//        )
+//
+//        NavigationItem(
+//            icon = R.drawable.map,
+//            label = "Mapa",
+//            selected = false
+//        )
+//
+//        NavigationItem(
+//            icon = R.drawable.konto,
+//            label = "Konto",
+//            selected = false
+//        )
+//    }
+//}
 
 
 

@@ -63,4 +63,6 @@ dependencies {
 
     // obsługa obrazka/null
     implementation("io.coil-kt:coil-compose:2.7.0")
+
+    implementation(libs.androidx.navigation.compose)
 }

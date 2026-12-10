@@ -16,6 +16,12 @@ import com.example.rewear.ui.screens.ProfileScreen
 import com.example.rewear.ui.screens.WardrobeScreen
 import com.example.rewear.ui.screens.EditClothingScreen
 import com.example.rewear.ui.screens.OutfitCreatorScreen
+import com.example.rewear.ui.components.*
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import com.example.rewear.ui.screens.MainScreen
 import com.example.rewear.ui.screens.AssistantScreen
 import com.example.rewear.ui.screens.LocationDetailsScreen
 import com.example.rewear.ui.screens.MapScreen
@@ -34,15 +40,7 @@ class MainActivity : ComponentActivity() {
                 Surface(
                     modifier = Modifier.fillMaxSize(),
                 ) {
-                    //ProfileScreen()
-                    //WardrobeScreen()
-                    //ClothingDetailsScreen()
-                    //EditClothingScreen()
-                    //OutfitCreatorScreen()
-                    //AssistantScreen()
-                    //MapScreen()
-                    //LocationDetailsScreen()
-                    LocationCreatorScreen()
+                    MainScreen()
                 }
             }
         }
