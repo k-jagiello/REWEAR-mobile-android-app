@@ -22,6 +22,11 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import com.example.rewear.ui.screens.MainScreen
+import com.example.rewear.ui.screens.AssistantScreen
+import com.example.rewear.ui.screens.LocationDetailsScreen
+import com.example.rewear.ui.screens.MapScreen
+import com.example.rewear.ui.screens.LocationDetailsScreen
+import com.example.rewear.ui.screens.LocationCreatorScreen
 
 class MainActivity : ComponentActivity() {
 
