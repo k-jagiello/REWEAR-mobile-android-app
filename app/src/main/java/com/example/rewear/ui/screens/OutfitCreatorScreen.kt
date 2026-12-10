@@ -53,6 +53,7 @@ import androidx.compose.ui.unit.sp
 import coil.compose.AsyncImage
 import com.example.rewear.R
 import com.example.rewear.data.local.entity.ClothingEntity
+import com.example.rewear.ui.components.*
 
 // Kolory aplikacji REWEAR
 private val Background = Color(0xFF242330)
@@ -74,7 +75,7 @@ fun OutfitCreatorScreen(
     initialItems: List<ClothingEntity> = defaultSampleOutfitItems(),
     onAddClothingClick: () -> Unit = {},
     onSwapClothingClick: (ClothingEntity) -> Unit = {},
-    onSaveOutfitClick: (name: String, items: List<ClothingEntity>) -> Unit = { _, _ -> }
+    onSaveOutfitClick: (name: String, items: List<ClothingEntity>) -> Unit = { _, _ -> },
 ) {
     var outfitName by remember { mutableStateOf(initialName) }
     var selectedItems by remember { mutableStateOf(initialItems) }
@@ -84,8 +85,8 @@ fun OutfitCreatorScreen(
         modifier = Modifier
             .fillMaxSize()
             .background(Background)
-            .statusBarsPadding()
-            .navigationBarsPadding()
+            //.statusBarsPadding()
+            //.navigationBarsPadding()
             .clickable(
                 interactionSource = remember { MutableInteractionSource() },
                 indication = null
@@ -200,7 +201,10 @@ fun OutfitCreatorScreen(
             Spacer(modifier = Modifier.height(24.dp))
         }
 
-        BottomNavigation()
+//        BottomNavigation(
+//            currentTab = BottomTab.CREATOR,
+//            onTabSelected = onTabSelected
+//        )
     }
 }
 
@@ -638,24 +642,24 @@ private fun BookmarkVectorIcon(tint: Color) {
     }
 }
 
-@Composable
-private fun BottomNavigation() {
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .height(70.dp)
-            .background(CardColor)
-            .padding(horizontal = 6.dp),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.SpaceAround
-    ) {
-        NavigationItem(icon = R.drawable.garderoba, label = "Garderoba", selected = false)
-        NavigationItem(icon = R.drawable.kreator, label = "Kreator", selected = true)
-        NavigationItem(icon = R.drawable.asystant, label = "Asystent", selected = false)
-        NavigationItem(icon = R.drawable.map, label = "Mapa", selected = false)
-        NavigationItem(icon = R.drawable.konto, label = "Konto", selected = false)
-    }
-}
+//@Composable
+//private fun BottomNavigation() {
+//    Row(
+//        modifier = Modifier
+//            .fillMaxWidth()
+//            .height(70.dp)
+//            .background(CardColor)
+//            .padding(horizontal = 6.dp),
+//        verticalAlignment = Alignment.CenterVertically,
+//        horizontalArrangement = Arrangement.SpaceAround
+//    ) {
+//        NavigationItem(icon = R.drawable.garderoba, label = "Garderoba", selected = false)
+//        NavigationItem(icon = R.drawable.kreator, label = "Kreator", selected = true)
+//        NavigationItem(icon = R.drawable.asystant, label = "Asystent", selected = false)
+//        NavigationItem(icon = R.drawable.map, label = "Mapa", selected = false)
+//        NavigationItem(icon = R.drawable.konto, label = "Konto", selected = false)
+//    }
+//}
 
 @Composable
 private fun NavigationItem(
