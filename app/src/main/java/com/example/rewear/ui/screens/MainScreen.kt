@@ -11,8 +11,11 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
+import com.example.rewear.ui.components.AppRoutes
 import com.example.rewear.ui.components.BottomNavigation
 import com.example.rewear.ui.components.BottomTab
+import androidx.navigation.NavType
+import androidx.navigation.navArgument
 
 @Composable
 fun MainScreen() {
@@ -46,19 +49,67 @@ fun MainScreen() {
             modifier = Modifier.padding(innerPadding)
         ) {
             composable(BottomTab.WARDROBE.route) {
-                WardrobeScreen()
+                WardrobeScreen(
+                    onClothingItemClick = {clothingId -> navController.navigate(AppRoutes.clothingDetails(clothingId))}
+                )
             }
             composable(BottomTab.CREATOR.route) {
                 OutfitCreatorScreen()
             }
             composable(BottomTab.ASSISTANT.route) {
-                // AssistantScreen()
+                AssistantScreen()
             }
             composable(BottomTab.MAP.route) {
-                // MapScreen()
+                MapScreen(
+                    onAddLocationClick = {navController.navigate(AppRoutes.LOCATION_CREATOR)},
+                    onLocationClick = {locationId -> navController.navigate(AppRoutes.locationDetails(locationId))}
+                )
             }
             composable(BottomTab.PROFILE.route) {
                 ProfileScreen()
+            }
+            composable(AppRoutes.LOCATION_CREATOR) {
+                LocationCreatorScreen(onBackClick = {navController.popBackStack()})
+            }
+            composable(
+                route = AppRoutes.LOCATION_DETAILS,
+                arguments = listOf(
+                    navArgument("locationId") { type = NavType.LongType }
+                )
+            ) { backStackEntry ->
+                val locationId = backStackEntry.arguments?.getLong("locationId") ?: return@composable
+
+                LocationDetailsScreen(
+                    locationId = locationId,
+                    onBackClick = { navController.popBackStack() }
+                )
+            }
+            composable(
+                route = AppRoutes.CLOTHING_DETAILS,
+                arguments = listOf(
+                    navArgument("clothingId") { type = NavType.LongType }
+                )
+            ) { backStackEntry ->
+                val clothingId = backStackEntry.arguments?.getLong("clothingId") ?: return@composable
+
+                ClothingDetailsScreen(
+                    clothingId = clothingId,
+                    onBackClick = { navController.popBackStack() },
+                    onEditClick = {navController.navigate(AppRoutes.editClothing(clothingId))}
+                )
+            }
+            composable(
+                route = AppRoutes.EDIT_CLOTHING,
+                arguments = listOf(
+                    navArgument("clothingId") { type = NavType.LongType }
+                )
+            ) { backStackEntry ->
+                val clothingId = backStackEntry.arguments?.getLong("clothingId") ?: return@composable
+
+                EditClothingScreen(
+                    clothingId = clothingId,
+                    onSaveClick = { navController.popBackStack() }
+                )
             }
         }
     }

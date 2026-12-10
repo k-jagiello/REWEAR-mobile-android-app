@@ -50,6 +50,7 @@ private val TextGrey = Color(0xFFB5B0C5)
 
 @Composable
 fun EditClothingScreen(
+    clothingId: Long = 0,
     clothing: ClothingEntity = ClothingEntity(
         user_id = 123,
         photo_uri = "android.resource://com.example.rewear/${R.drawable.koszula}",

@@ -14,3 +14,13 @@ enum class BottomTab(
     MAP("map", "Mapa", R.drawable.map),
     PROFILE("profile", "Konto", R.drawable.konto)
 }
+
+object AppRoutes {
+    const val LOCATION_CREATOR = "location_creator"
+    const val LOCATION_DETAILS = "location_details/{locationId}"
+    fun locationDetails(locationId: Long) = "location_details/$locationId"
+    const val CLOTHING_DETAILS = "clothing_details/{clothingId}"
+    fun clothingDetails(clothingId: Long) = "clothing_details/$clothingId"
+    const val EDIT_CLOTHING = "edit_clothing/{clothingId}"
+    fun editClothing(clothingId: Long) = "edit_clothing/$clothingId"
+}

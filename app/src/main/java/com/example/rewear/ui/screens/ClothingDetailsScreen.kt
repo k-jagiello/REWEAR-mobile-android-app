@@ -56,6 +56,7 @@ data class ClothingDetails(
 fun ClothingDetailsScreen(
     // to jest oczywiście przykładowa dana -> potem trzeba będzie tu operować raczej samym
     // clothing_id i na tej podstawie pobierać pozostałe dane
+    clothingId: Long = 0,
     clothing: ClothingEntity = ClothingEntity(
         user_id = 123,
         photo_uri = "android.resource://com.example.rewear/${R.drawable.koszula}",
