@@ -15,6 +15,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.filled.Undo
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Close
@@ -169,8 +170,8 @@ fun LocationCreatorScreen(
         modifier = Modifier
             .fillMaxSize()
             .background(Background)
-            .statusBarsPadding()
-            .navigationBarsPadding()
+            //.statusBarsPadding()
+            //.navigationBarsPadding()
     ) {
         Column(
             modifier = Modifier
@@ -326,8 +327,6 @@ fun LocationCreatorScreen(
 
             Spacer(modifier = Modifier.height(24.dp))
         }
-
-        BottomNavigation()
     }
 
     if (showOutfitDialog) {
@@ -372,32 +371,31 @@ private fun CreatorHeader() {
 }
 
 @Composable
-private fun BackButton(
-    onClick: () -> Unit
-) {
+private fun BackButton(onClick: () -> Unit) {
     Box(
         modifier = Modifier
             .fillMaxWidth()
-            .height(42.dp)
+            .height(44.dp)
             .clip(RoundedCornerShape(12.dp))
-            .background(ButtonColor)
-            .clickable { onClick() },
+            .background(Accent)
+            .clickable { onClick() }
+            .padding(horizontal = 24.dp),
         contentAlignment = Alignment.Center
     ) {
         Icon(
-            imageVector = Icons.AutoMirrored.Filled.Undo,
+            imageVector = Icons.AutoMirrored.Filled.ArrowBack,
             contentDescription = "Powrót",
             tint = Background,
             modifier = Modifier
+                .size(22.dp)
                 .align(Alignment.CenterStart)
-                .padding(start = 36.dp)
-                .size(26.dp)
         )
 
         Text(
             text = "Powrót",
             color = Background,
-            fontSize = 22.sp
+            fontSize = 16.sp,
+            fontWeight = FontWeight.Medium
         )
     }
 }
@@ -977,14 +975,6 @@ private fun OutfitSelectionCard(
                 color = Accent,
                 fontSize = 13.sp
             )
-
-            Spacer(modifier = Modifier.height(4.dp))
-
-            Text(
-                text = "Opcjonalnie",
-                color = TextGrey,
-                fontSize = 10.sp
-            )
         }
     } else {
         Row(
@@ -1171,89 +1161,6 @@ private fun SaveLocationButton(
             color = Background,
             fontSize = 15.sp,
             fontWeight = FontWeight.SemiBold
-        )
-    }
-}
-
-@Composable
-private fun BottomNavigation() {
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .height(70.dp)
-            .background(CardColor)
-            .padding(horizontal = 6.dp),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.SpaceAround
-    ) {
-        NavigationItem(
-            icon = R.drawable.garderoba,
-            label = "Garderoba",
-            selected = false
-        )
-
-        NavigationItem(
-            icon = R.drawable.kreator,
-            label = "Kreator",
-            selected = false
-        )
-
-        NavigationItem(
-            icon = R.drawable.asystant,
-            label = "Asystent",
-            selected = false
-        )
-
-        NavigationItem(
-            icon = R.drawable.map,
-            label = "Mapa",
-            selected = true
-        )
-
-        NavigationItem(
-            icon = R.drawable.konto,
-            label = "Konto",
-            selected = false
-        )
-    }
-}
-
-@Composable
-private fun NavigationItem(
-    icon: Int,
-    label: String,
-    selected: Boolean
-) {
-    Column(
-        modifier = Modifier.width(62.dp),
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.Center
-    ) {
-        Box(
-            modifier = Modifier
-                .size(width = 43.dp, height = 29.dp)
-                .clip(RoundedCornerShape(20.dp))
-                .background(
-                    if (selected)
-                        LighterCardColor
-                    else
-                        Color.Transparent
-                ),
-            contentAlignment = Alignment.Center
-        ) {
-            Image(
-                painter = painterResource(id = icon),
-                contentDescription = label,
-                modifier = Modifier.size(21.dp)
-            )
-        }
-
-        Spacer(modifier = Modifier.height(3.dp))
-
-        Text(
-            text = label,
-            color = if (selected) Accent else TextGrey,
-            fontSize = 9.sp
         )
     }
 }

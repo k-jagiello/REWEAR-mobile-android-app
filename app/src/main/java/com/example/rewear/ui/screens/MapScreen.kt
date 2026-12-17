@@ -23,7 +23,9 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.rewear.R
+import com.example.rewear.data.local.entity.ClothingEntity
 import com.example.rewear.data.local.entity.LocationEntity
+import com.example.rewear.data.local.entity.OutfitEntity
 
 private val Background = Color(0xFF242330)
 private val CardColor = Color(0xFF302E3E)
@@ -34,8 +36,9 @@ private val TextGrey = Color(0xFFB5B0C5)
 
 @Composable
 fun MapScreen(
-    locations: List<LocationEntity> = emptyList(),
-    onLocationClick: (LocationEntity) -> Unit = {},
+    //locations: List<LocationEntity> = emptyList(),
+    locations: List<LocationEntity> = listOf(defaultSampleLocation()),
+    onLocationClick: (Long) -> Unit = {}, //locationId jako parametr
     onAddLocationClick: () -> Unit = {},
     mapContent: @Composable () -> Unit = {
         EmptyMap()
@@ -46,8 +49,8 @@ fun MapScreen(
         modifier = Modifier
             .fillMaxSize()
             .background(Background)
-            .statusBarsPadding()
-            .navigationBarsPadding()
+            //.statusBarsPadding()
+            //.navigationBarsPadding()
     ) {
 
         Column(
@@ -113,7 +116,7 @@ fun MapScreen(
                         LocationCard(
                             location = location,
                             onClick = {
-                                onLocationClick(location)
+                                onLocationClick(location.id)
                             }
                         )
                     }
@@ -122,8 +125,6 @@ fun MapScreen(
 
             Spacer(modifier = Modifier.height(24.dp))
         }
-
-        BottomNavigation()
     }
 }
 
@@ -345,88 +346,21 @@ private fun LocationCard(
     }
 }
 
-@Composable
-private fun BottomNavigation() {
-
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .height(70.dp)
-            .background(CardColor)
-            .padding(horizontal = 6.dp),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.SpaceAround
-    ) {
-
-        NavigationItem(
-            icon = R.drawable.garderoba,
-            label = "Garderoba",
-            selected = false
-        )
-
-        NavigationItem(
-            icon = R.drawable.kreator,
-            label = "Kreator",
-            selected = false
-        )
-
-        NavigationItem(
-            icon = R.drawable.asystant,
-            label = "Asystent",
-            selected = false
-        )
-
-        NavigationItem(
-            icon = R.drawable.map,
-            label = "Mapa",
-            selected = true
-        )
-
-        NavigationItem(
-            icon = R.drawable.konto,
-            label = "Konto",
-            selected = false
-        )
-    }
-}
-
-@Composable
-private fun NavigationItem(
-    icon: Int,
-    label: String,
-    selected: Boolean
-) {
-
-    Column(
-        modifier = Modifier.width(62.dp),
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.Center
-    ) {
-
-        Box(
-            modifier = Modifier
-                .size(width = 43.dp, height = 29.dp)
-                .clip(RoundedCornerShape(20.dp))
-                .background(
-                    if (selected) LighterCardColor
-                    else Color.Transparent
-                ),
-            contentAlignment = Alignment.Center
-        ) {
-
-            Image(
-                painter = painterResource(id = icon),
-                contentDescription = label,
-                modifier = Modifier.size(21.dp)
-            )
-        }
-
-        Spacer(modifier = Modifier.height(3.dp))
-
-        Text(
-            text = label,
-            color = if (selected) Accent else TextGrey,
-            fontSize = 9.sp
-        )
-    }
-}
+// Tymczasowe dane startowe do podglądu i testów ekranu
+private fun defaultSampleLocation(): LocationEntity =
+    LocationEntity(
+        id = 1,
+        user_id = 1,
+        name = "Park 1 maja",
+        latitude = 0.0,
+        longitude = 0.0,
+        photos = arrayListOf(),
+        video = arrayListOf(
+            "sample_video"
+        ),
+        audio = arrayListOf(
+            "sample_audio_1",
+            "sample_audio_2"
+        ),
+        outfit_id = 1
+    )

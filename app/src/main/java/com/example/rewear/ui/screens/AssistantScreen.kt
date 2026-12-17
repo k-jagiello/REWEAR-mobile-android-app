@@ -88,8 +88,8 @@ fun AssistantScreen(
         modifier = Modifier
             .fillMaxSize()
             .background(Background)
-            .statusBarsPadding()
-            .navigationBarsPadding()
+            //.statusBarsPadding()
+            //.navigationBarsPadding()
     ) {
         Column(
             modifier = Modifier
@@ -208,8 +208,6 @@ fun AssistantScreen(
 
             Spacer(modifier = Modifier.height(20.dp))
         }
-
-        BottomNavigation()
     }
 }
 
@@ -724,87 +722,6 @@ private fun MessageInput(
                 modifier = Modifier.size(19.dp)
             )
         }
-    }
-}
-
-@Composable
-private fun BottomNavigation() {
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .height(70.dp)
-            .background(CardColor)
-            .padding(horizontal = 6.dp),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.SpaceAround
-    ) {
-        NavigationItem(
-            icon = R.drawable.garderoba,
-            label = "Garderoba",
-            selected = false
-        )
-
-        NavigationItem(
-            icon = R.drawable.kreator,
-            label = "Kreator",
-            selected = false
-        )
-
-        NavigationItem(
-            icon = R.drawable.asystant,
-            label = "Asystent",
-            selected = true
-        )
-
-        NavigationItem(
-            icon = R.drawable.map,
-            label = "Mapa",
-            selected = false
-        )
-
-        NavigationItem(
-            icon = R.drawable.konto,
-            label = "Konto",
-            selected = false
-        )
-    }
-}
-
-@Composable
-private fun NavigationItem(
-    icon: Int,
-    label: String,
-    selected: Boolean
-) {
-    Column(
-        modifier = Modifier.width(62.dp),
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.Center
-    ) {
-        Box(
-            modifier = Modifier
-                .size(width = 43.dp, height = 29.dp)
-                .clip(RoundedCornerShape(20.dp))
-                .background(
-                    if (selected) LighterCardColor
-                    else Color.Transparent
-                ),
-            contentAlignment = Alignment.Center
-        ) {
-            Image(
-                painter = painterResource(id = icon),
-                contentDescription = label,
-                modifier = Modifier.size(21.dp)
-            )
-        }
-
-        Spacer(modifier = Modifier.height(3.dp))
-
-        Text(
-            text = label,
-            color = if (selected) Accent else TextGrey,
-            fontSize = 9.sp
-        )
     }
 }
 

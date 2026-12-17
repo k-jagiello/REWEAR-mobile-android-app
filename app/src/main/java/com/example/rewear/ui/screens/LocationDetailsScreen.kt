@@ -10,6 +10,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.filled.Undo
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.Pause
@@ -51,7 +52,8 @@ private val CollageEmptySlot = Color(0xFFD5CFC7)
 
 @Composable
 fun LocationDetailsScreen(
-    location: LocationEntity = defaultSampleLocation(),
+    //location: LocationEntity = defaultSampleLocation(),
+    locationId: Long = 1,
     outfit: OutfitEntity? = defaultSampleOutfit(),
     outfitItems: List<ClothingEntity> = defaultSampleOutfitItems(),
     playingAudioUri: String? = null,
@@ -64,12 +66,13 @@ fun LocationDetailsScreen(
     onAudioClick: (String) -> Unit = {},
     onOutfitClick: (OutfitEntity) -> Unit = {}
 ) {
+    val location: LocationEntity = defaultSampleLocation() //przy połączeniu z bazą zamienić to na location dla locationId
     Column(
         modifier = Modifier
             .fillMaxSize()
             .background(Background)
-            .statusBarsPadding()
-            .navigationBarsPadding()
+            //.statusBarsPadding()
+            //.navigationBarsPadding()
     ) {
         Column(
             modifier = Modifier
@@ -150,8 +153,6 @@ fun LocationDetailsScreen(
 
             Spacer(modifier = Modifier.height(24.dp))
         }
-
-        BottomNavigation()
     }
 }
 
@@ -182,33 +183,31 @@ private fun LocationHeader() {
 }
 
 @Composable
-private fun BackButton(
-    onClick: () -> Unit
-) {
+private fun BackButton(onClick: () -> Unit) {
     Box(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(horizontal = 12.dp)
-            .height(42.dp)
+            .height(44.dp)
             .clip(RoundedCornerShape(12.dp))
-            .background(ButtonColor)
-            .clickable { onClick() },
+            .background(Accent)
+            .clickable { onClick() }
+            .padding(horizontal = 24.dp),
         contentAlignment = Alignment.Center
     ) {
         Icon(
-            imageVector = Icons.AutoMirrored.Filled.Undo,
+            imageVector = Icons.AutoMirrored.Filled.ArrowBack,
             contentDescription = "Powrót",
             tint = Background,
             modifier = Modifier
+                .size(22.dp)
                 .align(Alignment.CenterStart)
-                .padding(start = 36.dp)
-                .size(26.dp)
         )
 
         Text(
             text = "Powrót",
             color = Background,
-            fontSize = 22.sp
+            fontSize = 16.sp,
+            fontWeight = FontWeight.Medium
         )
     }
 }
@@ -222,7 +221,7 @@ private fun LocationNameCard(
             .fillMaxWidth()
             .heightIn(min = 42.dp)
             .clip(RoundedCornerShape(12.dp))
-            .background(MediaCardColor)
+            .background(CardColor)
             .padding(horizontal = 12.dp, vertical = 7.dp),
         contentAlignment = Alignment.Center
     ) {
@@ -824,95 +823,12 @@ private fun CollageItem(
     }
 }
 
-@Composable
-private fun BottomNavigation() {
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .height(70.dp)
-            .background(CardColor)
-            .padding(horizontal = 6.dp),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.SpaceAround
-    ) {
-        NavigationItem(
-            icon = R.drawable.garderoba,
-            label = "Garderoba",
-            selected = false
-        )
-
-        NavigationItem(
-            icon = R.drawable.kreator,
-            label = "Kreator",
-            selected = false
-        )
-
-        NavigationItem(
-            icon = R.drawable.asystant,
-            label = "Asystent",
-            selected = false
-        )
-
-        NavigationItem(
-            icon = R.drawable.map,
-            label = "Mapa",
-            selected = true
-        )
-
-        NavigationItem(
-            icon = R.drawable.konto,
-            label = "Konto",
-            selected = false
-        )
-    }
-}
-
-@Composable
-private fun NavigationItem(
-    icon: Int,
-    label: String,
-    selected: Boolean
-) {
-    Column(
-        modifier = Modifier.width(62.dp),
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.Center
-    ) {
-        Box(
-            modifier = Modifier
-                .size(width = 43.dp, height = 29.dp)
-                .clip(RoundedCornerShape(20.dp))
-                .background(
-                    if (selected)
-                        LighterCardColor
-                    else
-                        Color.Transparent
-                ),
-            contentAlignment = Alignment.Center
-        ) {
-            Image(
-                painter = painterResource(id = icon),
-                contentDescription = label,
-                modifier = Modifier.size(21.dp)
-            )
-        }
-
-        Spacer(modifier = Modifier.height(3.dp))
-
-        Text(
-            text = label,
-            color = if (selected) Accent else TextGrey,
-            fontSize = 9.sp
-        )
-    }
-}
-
 // Tymczasowe dane startowe do podglądu i testów ekranu
 private fun defaultSampleLocation(): LocationEntity =
     LocationEntity(
         id = 1,
         user_id = 1,
-        name = "Park 1 maja",
+        name = "Park, 1 maja",
         latitude = 0.0,
         longitude = 0.0,
         photos = arrayListOf(),

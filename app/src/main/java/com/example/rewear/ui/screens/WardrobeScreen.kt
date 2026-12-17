@@ -42,22 +42,24 @@ private val TextWhite = Color(0xFFF5F1FA)
 private val TextGrey = Color(0xFFB5B0C5)
 
 @Composable
-fun WardrobeScreen() {
-    var showDetails by remember { mutableStateOf(false) }
-    if (showDetails) {
-        var goToEdit by remember { mutableStateOf(false) }
-        if (goToEdit) {
-            EditClothingScreen(
-                onSaveClick = { goToEdit = false }
-            )
-            return
-        }
-        ClothingDetailsScreen(
-            onBackClick = { showDetails = false },
-            onEditClick = {goToEdit = true}
-        )
-        return
-    }
+fun WardrobeScreen(
+    onClothingItemClick: (Long) -> Unit = {},
+) {
+//    var showDetails by remember { mutableStateOf(false) }
+//    if (showDetails) {
+//        var goToEdit by remember { mutableStateOf(false) }
+//        if (goToEdit) {
+//            EditClothingScreen(
+//                onSaveClick = { goToEdit = false }
+//            )
+//            return
+//        }
+//        ClothingDetailsScreen(
+//            onBackClick = { showDetails = false },
+//            onEditClick = {goToEdit = true}
+//        )
+//        return
+//    }
 
     Column(
         modifier = Modifier
@@ -92,11 +94,11 @@ fun WardrobeScreen() {
             //jak będziemy już łączyć z bazą to tu trzeba będzie wykonać konwersję z clothingEntity
             //na clothingItem (fun w Converters)
             val sampleClothes = listOf(
-                ClothingItem("android.resource://com.example.rewear/${R.drawable.koszula}","Koszula lniana", ClothingStatus.CLEAN_ACTIVE),
-                ClothingItem(null,name = "Sukienka oliwkowa", status = ClothingStatus.INACTIVE)
+                ClothingItem(1,"android.resource://com.example.rewear/${R.drawable.koszula}","Koszula lniana", ClothingStatus.CLEAN_ACTIVE),
+                ClothingItem(2,null,name = "Sukienka oliwkowa", status = ClothingStatus.INACTIVE)
             )
 
-            WardrobeGrid(items = sampleClothes, onItemClick = { showDetails = true })
+            WardrobeGrid(items = sampleClothes, onItemClick = onClothingItemClick)
 
             Spacer(modifier = Modifier.height(16.dp))
 
@@ -281,6 +283,7 @@ enum class ClothingStatus(
 }
 
 class ClothingItem(
+    val id: Long,
     val image: String?,
     val name: String,
     val status: ClothingStatus
@@ -289,7 +292,7 @@ class ClothingItem(
 @Composable
 private fun WardrobeGrid(
     items: List<ClothingItem>,
-    onItemClick: (ClothingItem) -> Unit = {}
+    onItemClick: (Long) -> Unit = {} //clothingItemId
 ){
     Column(
         verticalArrangement = Arrangement.spacedBy(12.dp)
@@ -303,7 +306,7 @@ private fun WardrobeGrid(
                     ClothingCard(
                         item = item,
                         modifier = Modifier.weight(1f),
-                        onClick = { onItemClick(item) }
+                        onClick = { onItemClick(item.id) }
                     )
                 }
 
@@ -320,14 +323,14 @@ private fun WardrobeGrid(
 private fun ClothingCard(
     item: ClothingItem,
     modifier: Modifier = Modifier,
-    onClick: () -> Unit = {}//////
+    onClick: (Long) -> Unit = {}
 ) {
     Column(
         modifier = modifier
             .clip(RoundedCornerShape(16.dp))
             .background(CardColor)
             .padding(10.dp)
-            .clickable { onClick() }
+            .clickable { onClick(item.id) }
     ) {
         AsyncImage(
             model = item.image, // może być Stringiem albo nullem
