@@ -32,6 +32,9 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import com.example.rewear.ui.viewmodel.ClothingFilters
+import com.example.rewear.ui.viewmodel.WardrobeUiState
+import com.example.rewear.data.local.entity.ClothingEntity.*
 
 // Kolory aplikacji REWEAR
 private val Background = Color(0xFF242330)
@@ -43,24 +46,11 @@ private val TextGrey = Color(0xFFB5B0C5)
 
 @Composable
 fun WardrobeScreen(
+    uiState: WardrobeUiState = WardrobeUiState(), // domyślna wartość zachowuje działające @Preview
+    onQueryChange: (String) -> Unit = {},
+    onFiltersChange: (ClothingFilters) -> Unit = {},
     onClothingItemClick: (Long) -> Unit = {},
 ) {
-//    var showDetails by remember { mutableStateOf(false) }
-//    if (showDetails) {
-//        var goToEdit by remember { mutableStateOf(false) }
-//        if (goToEdit) {
-//            EditClothingScreen(
-//                onSaveClick = { goToEdit = false }
-//            )
-//            return
-//        }
-//        ClothingDetailsScreen(
-//            onBackClick = { showDetails = false },
-//            onEditClick = {goToEdit = true}
-//        )
-//        return
-//    }
-
     Column(
         modifier = Modifier
             .fillMaxSize()
@@ -93,22 +83,20 @@ fun WardrobeScreen(
 
             //jak będziemy już łączyć z bazą to tu trzeba będzie wykonać konwersję z clothingEntity
             //na clothingItem (fun w Converters)
-            val sampleClothes = listOf(
-                ClothingItem(1,"android.resource://com.example.rewear/${R.drawable.koszula}","Koszula lniana", ClothingStatus.CLEAN_ACTIVE),
-                ClothingItem(2,null,name = "Sukienka oliwkowa", status = ClothingStatus.INACTIVE)
-            )
+//            val sampleClothes = listOf(
+//                ClothingItem(1,"android.resource://com.example.rewear/${R.drawable.koszula}","Koszula lniana", ClothingStatus.CLEAN_ACTIVE),
+//                ClothingItem(2,null,name = "Sukienka oliwkowa", status = ClothingStatus.INACTIVE)
+//            )
+            val visibleClothes = remember(uiState.visibleClothes) {
+                uiState.visibleClothes.map { toClothingItem(it) }
+            }
 
-            WardrobeGrid(items = sampleClothes, onItemClick = onClothingItemClick)
+            WardrobeGrid(items = visibleClothes, onItemClick = onClothingItemClick)
 
             Spacer(modifier = Modifier.height(16.dp))
 
             AddClothingButton(onClick = { /* akcja dodawania */ })
         }
-
-//        BottomNavigation(
-//            currentTab = BottomTab.WARDROBE,
-//            onTabSelected = onTabSelected
-//        )
     }
 }
 

@@ -5,7 +5,9 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
+import androidx.lifecycle.viewmodel.compose.viewModel//
 import androidx.navigation.NavGraph.Companion.findStartDestination
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
@@ -16,12 +18,39 @@ import com.example.rewear.ui.components.BottomNavigation
 import com.example.rewear.ui.components.BottomTab
 import androidx.navigation.NavType
 import androidx.navigation.navArgument
+import com.example.rewear.data.local.dao.ClothingDao
+import com.example.rewear.ui.viewmodel.AssistantViewModel
+import com.example.rewear.ui.viewmodel.LocationViewModel
+import com.example.rewear.ui.viewmodel.OutfitCreatorViewModel
+import com.example.rewear.ui.viewmodel.ProfileViewModel
+import com.example.rewear.ui.viewmodel.RewearViewModelFactory
+import com.example.rewear.ui.viewmodel.WardrobeViewModel
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
 
 @Composable
-fun MainScreen() {
+fun MainScreen(
+    clothingDao: ClothingDao,
+    currentUserId: Long = 1L
+) {
     val navController = rememberNavController()
     val navBackStackEntry by navController.currentBackStackEntryAsState()
     val currentRoute = navBackStackEntry?.destination?.route
+    val factory = remember(clothingDao, currentUserId) {
+        RewearViewModelFactory(clothingDao, currentUserId)
+    }
+
+    val wardrobeViewModel: WardrobeViewModel = viewModel(factory = factory)
+    val locationViewModel: LocationViewModel = viewModel(factory = factory)
+    val creatorViewModel: OutfitCreatorViewModel = viewModel(factory = factory)
+    val assistantViewModel: AssistantViewModel = viewModel(factory = factory)
+    val profileViewModel: ProfileViewModel = viewModel(factory = factory)
+
+    val wardrobeState by wardrobeViewModel.uiState.collectAsState()
+    val locationState by locationViewModel.uiState.collectAsState()
+    val creatorState by creatorViewModel.uiState.collectAsState()
+    val assistantState by assistantViewModel.uiState.collectAsState()
+    val profileState by profileViewModel.uiState.collectAsState()
 
     // Dopasowanie aktualnej trasy z NavHosta do enum BottomTab
     val currentTab = BottomTab.entries.find { it.route == currentRoute }
@@ -50,7 +79,13 @@ fun MainScreen() {
         ) {
             composable(BottomTab.WARDROBE.route) {
                 WardrobeScreen(
-                    onClothingItemClick = {clothingId -> navController.navigate(AppRoutes.clothingDetails(clothingId))}
+                    uiState = wardrobeState,
+                    onQueryChange = wardrobeViewModel::setQuery,
+                    onFiltersChange = wardrobeViewModel::setFilters,
+                    onClothingItemClick = { id: Long? ->
+                        wardrobeViewModel.selectClothing(id)
+                    }
+                    //onClothingItemClick = {clothingId -> navController.navigate(AppRoutes.clothingDetails(clothingId))}
                 )
             }
             composable(BottomTab.CREATOR.route) {

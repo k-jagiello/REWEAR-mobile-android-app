@@ -4,6 +4,9 @@ package com.example.rewear.data.local
 import androidx.room.TypeConverter
 import org.json.JSONArray
 import java.util.Date
+import com.example.rewear.data.local.entity.ClothingEntity
+import com.example.rewear.ui.screens.ClothingItem
+import com.example.rewear.ui.screens.ClothingStatus
 
 class Converters {
 

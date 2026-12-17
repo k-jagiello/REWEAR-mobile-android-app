@@ -5,6 +5,8 @@ import androidx.room.Entity
 import androidx.room.ForeignKey
 import androidx.room.Index
 import androidx.room.PrimaryKey
+import com.example.rewear.ui.screens.ClothingItem
+import com.example.rewear.ui.screens.ClothingStatus
 
 @Entity(
     tableName = "clothes",
@@ -52,4 +54,19 @@ data class ClothingEntity(
 
     val is_active: Boolean = true
 )
+
+fun toClothingItem(value: ClothingEntity): ClothingItem{
+    val computedStatus = when {
+        !value.is_active -> ClothingStatus.INACTIVE
+        !value.is_clean -> ClothingStatus.TO_WASH
+        else -> ClothingStatus.CLEAN_ACTIVE
+    }
+
+    return ClothingItem(
+        id = value.id,
+        name = value.name,
+        image = value.photo_uri,
+        status = computedStatus
+    )
+}
 
